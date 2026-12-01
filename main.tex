@@ -1,0 +1,334 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={Discordance and density diffusion on nonregular configuration graphs},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Uniform expected discordance profile, stationary meeting scale, concentration, and Wright-Fisher diffusion for the voter model on nonregular configuration multigraphs}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title[Discordance and diffusion on nonregular graphs]{Discordance and density diffusion on nonregular configuration graphs}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60K35, 05C81, 60J60}
+\keywords{Voter model, configuration model, discordant edges, coalescing random walks, Wright--Fisher diffusion}
+
+\begin{document}
+
+\begin{abstract}
+We study the rate-one voter model on configuration multigraphs with vertex degrees between $3$ and a fixed upper bound $\Delta$. Extending the regular-graph theory of Avena, Baldasso, Hazra, den Hollander, and Quattropani to arbitrary nonconstant degree laws, we prove that the quenched expected fraction of discordant edges is approximated uniformly over all $t \ge 0$ by $2 u (1 - u) f_p(t) \exp(-2\kappa t / n)$, where $f_p(t)$ is the two-walk survival profile on the limiting edge-rooted tree. Unlike the regular case, the plateau $\theta = \E[h]$ and the global relaxation rate $2\kappa = 2 \E[d_o h] / m_1$ are two differently weighted averages of the same escape probability $h$. We identify the stationary mean meeting time $m_G \sim n / (2\kappa)$ via spectral smoothing of the killed product chain, deduce Wright--Fisher diffusion for the degree-weighted opinion density, prove sublinear-time concentration, and exhibit exact obstructions to mean-degree replacement.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+On sparse random graphs, the voter model displays a sharp separation of time scales: neighboring opinions quickly form local correlations on $O(1)$ times, creating a metastable plateau in the density of discordant edges, before slow global fluctuations drive the system to consensus on the $O(n)$ time scale. For random $d$-regular graphs ($d \ge 3$), Avena, Baldasso, Hazra, den Hollander, and Quattropani~\cite[Theorems~1.1--1.3]{ABHHQ2024} established the uniform discordance profile, concentration, and local equilibrium, and posed in Section~1.4 the extension to nonregular graphs (also highlighted in Capannoli and den Hollander~\cite[Section~3.3]{CDH2024}; heterogeneous directed networks are studied in~\cite{ACGH2025}).
+
+Let $d_1^{(n)}, \dots, d_n^{(n)}$ be deterministic vertex degrees with even sum $L_n = \sum_{i = 1}^n d_i^{(n)}$ satisfying
+\begin{equation}\label{eq:ass}
+3 \le d_i^{(n)} \le \Delta < \infty, \qquad \frac{1}{n} \#\{i : d_i^{(n)} = k\} \longrightarrow p_k \quad (n \to \infty),
+\end{equation}
+where $p = (p_k)$ may be nonconstant. Write $m_j = \sum_k k^j p_k$, $q_k = k p_k / m_1$ for the size-biased degree law, and $\rho = m_2 / m_1^2$. Form the configuration multigraph $G_n$ by pairing the $L_n$ half-edges uniformly at random, letting $A_{xy} = A_{yx}$ be the adjacency multiplicity (with twice the loop count at $A_{xx}$) and $P(x, y) = A_{xy} / d_x$. In the rate-one voter model $\eta_t \in \{0, 1\}^{V_n}$, each vertex $x$ independently rings at rate $1$, picks a uniform incident half-edge, and copies the opinion at its other endpoint (loops cause no change). Define the discordant-edge fraction and the degree-weighted opinion density by
+\begin{equation}\label{eq:obs}
+D(\eta) = \frac{1}{L_n} \sum_{x, y} A_{xy} \one_{\{\eta(x) \ne \eta(y)\}}, \qquad Z(\eta) = \sum_x \pi_x \eta(x), \qquad \pi_x = \frac{d_x}{L_n}.
+\end{equation}
+Start from i.i.d.\ $\operatorname{Bernoulli}(u)$ initial opinions ($u \in [0, 1]$), and write $\E_u^{G_n}, \Pp_u^{G_n}$ for expectations and probabilities conditional on $G_n$.
+
+To describe the local limit, form the edge-rooted random tree $(\mathcal{T}, o, o')$ by giving adjacent roots $o, o'$ independent degrees from $q$, and recursively giving every newly discovered vertex an independent degree from $q$ (with one edge back to its parent). Run two independent rate-one continuous-time random walks from $o$ and $o'$ with generator $P - I$, let $\tau$ be their meeting time, and define
+\begin{equation}\label{eq:constants}
+f_p(t) = \E\bigl[\Pp^{\mathcal{T}}_{o, o'}(\tau > t)\bigr], \qquad h(\mathcal{T}, o, o') = \Pp^{\mathcal{T}}_{o, o'}(\tau = \infty), \qquad \theta = \E[h], \qquad \kappa = \frac{\E[d_o h]}{m_1}.
+\end{equation}
+By root symmetry, $\E[d_o h] = \frac{1}{2}\E[(d_o + d_{o'}) h]$. When $p$ is concentrated at a single degree $d \ge 3$, both constants collapse to $\theta = \kappa = (d - 2)/(d - 1)$.
+
+\begin{theorem}[Nonregular discordance profile, concentration, and diffusion]\label{thm:main}
+Under~\eqref{eq:ass}, for every $u \in [0, 1]$:
+\begin{enumerate}
+\item \emph{Uniform quenched mean profile:}
+\begin{equation}\label{eq:profile}
+\sup_{t \ge 0} \Bigl|\E_u^{G_n}[D_t] - 2 u (1 - u) f_p(t) \exp\!\left(-\frac{2\kappa t}{n}\right)\Bigr| \xrightarrow{\;\Pp\;} 0.
+\end{equation}
+In particular, $\E_u^{G_n}[D_t] \to 2u(1 - u) f_p(t)$ at fixed $t$, $2u(1 - u)\theta$ for $1 \ll t_n \ll n$, and $2u(1 - u)\theta e^{-2\kappa s}$ at $t_n / n \to s > 0$.
+\item \emph{Sublinear-time concentration:} For every deterministic sequence $t_n = o(n)$ and every $\varepsilon > 0$,
+\begin{equation}\label{eq:conc}
+\Pp_u^{G_n}\bigl(|D_{t_n} - \E_u^{G_n} D_{t_n}| > \varepsilon\bigr) \le \frac{4(1 + 2 t_n)}{\varepsilon^2} \sum_x \pi_x^2 \le \frac{4 \Delta (1 + 2 t_n)}{3 n \varepsilon^2} \longrightarrow 0.
+\end{equation}
+\item \emph{Meeting time and density diffusion:} The stationary mean meeting time of two independent walks satisfies $m_{G_n} / n \xrightarrow{\Pp} 1/(2\kappa)$, and the conditional laws of the rescaled degree-weighted density converge in probability over $G_n$ in the Skorokhod topology on compact intervals to Wright--Fisher diffusion:
+\begin{equation}\label{eq:diffusion}
+(Z_{n s})_{s \ge 0} \;\Longrightarrow\; (U_s)_{s \ge 0}, \qquad \dd U_s = \sqrt{2 \kappa U_s (1 - U_s)}\,\dd B_s, \quad U_0 = u.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Intuitively, why do two distinct averages $\theta = \E[h]$ and $\kappa = \E[d_o h] / m_1$ govern the plateau and the decay rate on nonregular graphs? By coalescing-walk duality, the expected discordance at edge $\{x, y\}$ averages $\Pp_{x, y}(\tau > t)$ uniformly over oriented edges $\nu_{\mathrm{e}}(x, y) = A_{xy}/L_n$, producing the unweighted escape average $\theta$. By contrast, each opinion flip at vertex $x$ shifts the martingale $Z_t = \sum \pi_z \eta_t(z)$ by $\pm \pi_x = \pm d_x / L_n$, so the predictable quadratic variation weights each discordant edge $\{x, y\}$ by $(d_x + d_y)/L_n^2$—exactly matching the equilibrium flux identity $\lambda = 2 s_2 \nu_{\mathrm{w}}(\phi)$ of the killed product chain from the root-degree-tilted measure $\nu_{\mathrm{w}}(x, y) = d_x A_{xy} / \sum_z d_z^2$. Smoothing the principal Dirichlet eigenfunction $\phi$ over an intermediate time $T$ bridges local tree convergence to the global meeting scale $n/(2\kappa)$, and Chen, Choi, and Cox~\cite[Theorem~2.2 and Corollary~2.3]{CCC2016} convert $m_{G_n} \sim n/(2\kappa)$ into~\eqref{eq:diffusion}.
+
+Section~\ref{sec:exact} establishes the exact voter identities and universal finite-graph variance bound. Section~\ref{sec:spectral} develops the deterministic spectral smoothing and flux estimates for the killed product chain. Section~\ref{sec:cm} proves the self-contained configuration-model spectral gap and local convergence. Section~\ref{sec:proof} identifies $\theta, \kappa, m_G$ and completes Theorem~\ref{thm:main}. Section~\ref{sec:obstruction} proves the exact third-derivative obstruction to mean-degree replacement, summarizes exact finite checks, and states open questions.
+
+\section{Exact identities and finite-graph variance bound}\label{sec:exact}
+
+\begin{lemma}[Duality and predictable bracket]\label{lem:identities}
+On any finite undirected multigraph without isolated vertices,
+\begin{equation}\label{eq:dual}
+\E_u^G[D_t] = 2 u (1 - u) \sum_{x, y} \frac{A_{xy}}{L} \Pp_{x, y}(\tau > t).
+\end{equation}
+Moreover, $Z_t$ is a martingale with predictable quadratic-variation density
+\begin{equation}\label{eq:bracket}
+b(\eta) = \frac{1}{L^2} \sum_{x, y} d_x A_{xy} \one_{\{\eta(x) \ne \eta(y)\}} = \frac{1}{L^2} \sum_{\{x, y\} \in E} (d_x + d_y) \one_{\{\eta(x) \ne \eta(y)\}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Tracing opinions backward yields rate-one coalescing random walks; distinct ancestors carry independent $\operatorname{Bernoulli}(u)$ opinions that disagree with probability $2u(1 - u)$, proving~\eqref{eq:dual} (including loops, where $\tau = 0$). A copy from $y$ to $x$ occurs at rate $A_{xy} / d_x$ and changes $Z$ by $\pi_x(\eta(y) - \eta(x))$; symmetry of $A_{xy}$ cancels the drift, and summing rate times squared jump gives $\sum_{x, y} (A_{xy}/d_x)(d_x/L)^2 \one_{\{\eta(x) \ne \eta(y)\}}$, proving~\eqref{eq:bracket}.
+\end{proof}
+
+\begin{proposition}[Universal finite-graph variance bound]\label{prop:variance}
+On any finite undirected multigraph without isolated vertices, for deterministic or i.i.d.\ $\operatorname{Bernoulli}(u)$ initial opinions and every $t \ge 0$,
+\begin{equation}\label{eq:variance}
+\Var(D_t) \le 4(1 + 2 t) s_2, \qquad s_2 = \sum_x \pi_x^2.
+\end{equation}
+For i.i.d.\ $\operatorname{Bernoulli}(u)$ opinions on a simple graph at $t = 0$, with $v = u(1 - u)$, $a = 2v$, and $M = L/2$,
+\begin{equation}\label{eq:initvar}
+\Var(D_0) = \frac{M a (1 - a) + 2 \sum_x \binom{d_x}{2} v(1 - 4v)}{M^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Draw two oriented edges independently from $\nu_{\mathrm{e}}(x, y) = A_{xy}/L$, so all four endpoints have marginal law $\pi$. Run two independent coalescing two-walk systems from these two edges; each of the four labelled paths is marginally a stationary rate-one walk. For any one label from the first system and one from the second, their initial collision probability is $s_2$, and the expected number of jumps of one onto the other during $[0, t]$ is $2 t \sum_{x, y} \pi_x P(x, y) \pi_y = 2 t s_2$. By a union bound over the four cross-pairs, a cross-meeting occurs with probability at most $4(1 + 2t) s_2$. Coupling the two independent systems (with independent initial ancestor spins) to the four-walk voter dual up to the first cross-meeting shows that the product of edge-discordance indicators differs by at most $1$ and only upon a cross-meeting, giving~\eqref{eq:variance}. On a simple graph at $t = 0$, disjoint edges have covariance $0$ while incident edges have covariance $v(1 - 4v)$, yielding~\eqref{eq:initvar}. Finally, $s_2 \le \pi_{\max} \le \Delta / (3n)$ implies~\eqref{eq:conc}.
+\end{proof}
+
+\begin{example}[Exact bracket witness]\label{ex:bracket}
+Deleting one edge $\{0, 1\}$ from $K_5$ gives degrees $(3, 3, 4, 4, 4)$ and $L = 18$. Coloring only vertex $0$ with opinion $1$ yields $D = 1/3$, whereas $b = 3(3 + 4)/18^2 = 7/108 \ne 1/15 = D/5$, refuting the regular identity $b = D/n$ by $-1/540$ (Figure~\ref{fig:variance}).
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_irregular_variance_and_bracket.pdf}
+\caption{Finite-graph variance bound and bracket witness. (a) Bound $4(1 + 2t) s_2$ on $K_5 - e$ ($s_2 = 11/54$), a $3$-vertex multigraph ($s_2 = 17/50$), and two disjoint edges ($s_2 = 1/4$). (b) Exact matrix-exponential voter variances at six times under $\operatorname{Bernoulli}(1/2)$ initialization. (c) Exact $K_5 - e$ bracket witness of Example~\ref{ex:bracket}.}
+\label{fig:variance}
+\end{figure}
+
+\section{The killed product chain and spectral smoothing}\label{sec:spectral}
+
+Consider a deterministic sequence of connected graphs with $1 \le d_x \le \Delta$, $L \asymp n$, and walk spectral gap at least $g > 0$. On $\Omega = V^2$ with $\mu = \pi \otimes \pi$, let $\mathcal{A} = \{(x, x) : x \in V\}$, $\mathcal{B} = \Omega \setminus \mathcal{A}$, product generator $Q = (P - I) \otimes I + I \otimes (P - I)$ (spectral gap at least $g$), killed semigroup $S_t$ on $\mathcal{B}$ (extended by $0$ on $\mathcal{A}$), and lowest Dirichlet eigenvalue $\lambda$ of $-Q$ on $\mathcal{B}$.
+
+\begin{lemma}[Spectral smoothing and flux identity]\label{lem:spectral}
+For all sufficiently large $n$, $\lambda$ is simple with a unique nonnegative symmetric eigenfunction $\phi$ (extended by $0$ on $\mathcal{A}$) normalized by $\langle \phi, 1 \rangle_\mu = 1$. Writing $V_\phi = \|\phi - 1\|_\mu^2$ and $c = 1/\|\phi\|_\mu^2$,
+\begin{align}
+0 < \lambda &\le \frac{2 s_2}{1 - s_2}, \qquad V_\phi \le \frac{\lambda}{g - \lambda} = O(n^{-1}), \label{eq:rayleigh} \\
+\lambda &= 2 \sum_x \pi_x^2 \sum_y P(x, y) \phi(x, y). \label{eq:flux}
+\end{align}
+All other Dirichlet eigenvalues are at least $g$. For any probability measure $\nu$ on $\Omega$ with density $F_\nu = \dd\nu / \dd\mu$, every $t, T \ge 0$ satisfy
+\begin{align}
+\bigl|\Pp_\nu(\tau > t) - c e^{-\lambda t} \nu(\phi)\bigr| &\le \|F_\nu\|_\mu \sqrt{V_\phi}\, e^{-g t}, \label{eq:specerr} \\
+\bigl|e^{-\lambda T} \nu(\phi) - \Pp_\nu(\tau > T)\bigr| &\le \bigl(1 + e^{-g T} \|F_\nu - 1\|_\mu\bigr) \sqrt{V_\phi}, \label{eq:matching}
+\end{align}
+and the stationary mean meeting time $m_G = \E_\mu[\tau]$ satisfies $0 \le m_G - c / \lambda \le V_\phi / g$.
+\end{lemma}
+
+\begin{proof}
+The Rayleigh quotient of $\one_{\mathcal{B}}$ gives $\lambda \le 2\sum_x \pi_x^2(1 - P(x, x))/(1 - s_2) \le 2 s_2 / (1 - s_2)$. By Cauchy interlacing, the second Dirichlet eigenvalue is at least $g$, so $\lambda$ is simple for large $n$ and its nonnegative eigenfunction $\phi$ is symmetric. By Poincar\'e's inequality for $-Q$ on $\Omega$, $g V_\phi \le \langle \phi, -Q\phi \rangle_\mu = \lambda \|\phi\|_\mu^2 = \lambda(1 + V_\phi)$, proving~\eqref{eq:rayleigh}. Evaluating $\langle 1, Q\phi \rangle_\mu = 0$ using $Q\phi = -\lambda\phi$ on $\mathcal{B}$ and $Q\phi(x, x) = 2 \sum_y P(x, y) \phi(x, y)$ on $\mathcal{A}$ yields~\eqref{eq:flux}.
+
+Decomposing $\one_{\mathcal{B}} = c\phi + r$ with $r \perp \phi$ gives $\|r\|_\mu^2 = 1 - s_2 - c \le V_\phi$. Applying $S_t$ and using $\|S_t r\|_\mu \le e^{-g t} \|r\|_\mu$ proves~\eqref{eq:specerr} and, upon integrating $\langle \one_{\mathcal{B}}, S_t \one_{\mathcal{B}} \rangle_\mu = c e^{-\lambda t} + \langle r, S_t r \rangle_\mu$ over $t \ge 0$, proves $0 \le m_G - c / \lambda \le V_\phi / g$. Finally, $|e^{-\lambda T}\nu(\phi) - \Pp_\nu(\tau > T)| = |\nu(S_T(\phi - \one_{\mathcal{B}}))| \le \nu(P_T^{\otimes 2} |\phi - 1|)$, where $P_T^{\otimes 2} = e^{TQ}$; expanding $F_\nu = 1 + (F_\nu - 1)$ and applying Cauchy--Schwarz with spectral contraction $e^{-gT}$ proves~\eqref{eq:matching}.
+\end{proof}
+
+Applying Lemma~\ref{lem:spectral} to the two edge measures
+\begin{equation}\label{eq:measures}
+\nu_{\mathrm{e}}(x, y) = \frac{A_{xy}}{L}, \qquad \nu_{\mathrm{w}}(x, y) = \frac{\pi_x^2 P(x, y)}{s_2} = \frac{d_x A_{xy}}{\sum_z d_z^2},
+\end{equation}
+both have $\|F_\nu\|_\mu = O(\sqrt{n})$ uniformly over bounded-degree graphs, so~\eqref{eq:matching} is bounded by $C(n^{-1/2} + e^{-g T})$ for either measure, bridging local survival probabilities to $\nu_{\mathrm{e}}(\phi)$ and $\nu_{\mathrm{w}}(\phi)$.
+
+\section{Configuration-model conductance and local convergence}\label{sec:cm}
+
+\begin{lemma}[Spectral gap and local survival convergence]\label{lem:inputs}
+Under~\eqref{eq:ass}, there exists $g = g(\Delta) > 0$ such that with high probability $G_n$ is connected and its rate-one walk has spectral gap at least $g$. Moreover, for every fixed $T \ge 0$,
+\begin{equation}\label{eq:local}
+\Pp_{\nu_{\mathrm{e}}}^{G_n}(\tau > T) \xrightarrow{\;\Pp\;} f_p(T), \qquad \Pp_{\nu_{\mathrm{w}}}^{G_n}(\tau > T) \xrightarrow{\;\Pp\;} f_{\mathrm{w}}(T) := \frac{\E[d_o \Pp^{\mathcal{T}}_{o, o'}(\tau > T)]}{m_2 / m_1},
+\end{equation}
+uniformly for $T$ in any compact interval.
+\end{lemma}
+
+\begin{proof}
+We establish positive edge conductance $b(S) > \varepsilon \ell(S)$ simultaneously for all nonempty $S \subseteq V_n$ of volume $\ell = \sum_{x \in S} d_x \le L/2$, where $b(S)$ counts edges crossing between $S$ and $S^c$. Because every $d_x \ge 3$, $\ell^p$-norm monotonicity gives $1 + z^{d_x} \le (1 + z^3)^{d_x/3}$ for all $z > 0$, so the number $N_\ell$ of vertex sets of volume $\ell$ satisfies $N_\ell z^\ell \le (1 + z^3)^{L/3}$; optimizing at $z^3 = \ell/(L - \ell)$ yields $N_\ell \le \exp((L/3) H(\ell/L)) \le (e L / \ell)^{\ell/3}$, where $H(a) = -a \log a - (1 - a) \log(1 - a)$.
+
+For small volumes $3 \le \ell \le \eta L$ (volumes $1, 2$ cannot occur since $d_x \ge 3$), $b(S) \le \varepsilon \ell$ forces at least $j = \lceil (1 - \varepsilon)\ell / 2 \rceil$ internal pairs, of probability at most $\binom{\ell}{2j}(2j - 1)!! / \prod_{i=0}^{j-1}(L - 2i - 1) \le 2^\ell (\ell / (L - \ell))^j$. Taking $0 < \varepsilon \le 1/6$ and choosing $\eta > 0$ small makes the union bound over $3 \le \ell \le \eta L$ decay to $0$ (splitting at $\sqrt{L}$). For macroscopic volumes $a = \ell/L \in [\eta, 1/2]$ and $\beta = b/L \le \varepsilon a$, the exact matching probability
+\[
+\Pp\bigl(b(S) = b\bigr) = \frac{\binom{\ell}{b}\binom{L - \ell}{b} b!\,(\ell - b - 1)!!\,(L - \ell - b - 1)!!}{(L - 1)!!}
+\]
+satisfies $L^{-1} \log \Pp(b(S) = b) = F(a, \beta) + O((\log L)/L)$ uniformly, with $F(a, 0) = -H(a)/2$. Reducing $\varepsilon > 0$ by uniform continuity gives $F(a, \beta) + H(a)/3 \le -H(a)/12$, so summing over all $(\ell, b)$ vanishes exponentially. Cheeger's inequality yields spectral gap at least $g = \varepsilon^2 / 2 > 0$ and connectivity.
+
+For~\eqref{eq:local}, any bounded-radius neighborhood of one (or two independent) uniformly chosen oriented edges converges in probability to independent edge-rooted trees $(\mathcal{T}, o, o')$. Truncating the combined Poisson$(2T)$ jump count at $K$, letting $n \to \infty$ then $K \to \infty$, and noting that each survival curve is $2$-Lipschitz in $T$ proves~\eqref{eq:local} uniformly on compact intervals.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+First verify that $\theta > 0$ and $\kappa > 0$. On any tree with degrees in $[\delta, \Delta]$ ($\delta \ge 3$), each jump before meeting decreases the two-walk distance with probability $\frac{1}{2}(d_x^{-1} + d_y^{-1}) \in [1/\Delta, 1/\delta]$. Optional stopping on the supermartingale $(\delta - 1)^{-R_j}$ and submartingale $(\Delta - 1)^{-R_j}$ yields $(\Delta - 1)^{-r} \le \Pp_{x, y}(\tau < \infty) \le (\delta - 1)^{-r}$ at distance $r$, whence with $a_d = (d - 2)/(d - 1)$,
+\begin{equation}\label{eq:constbounds}
+0 < a_\delta \le \theta \le a_\Delta, \qquad 0 < \rho a_\delta \le \kappa \le \rho a_\Delta.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Work first along a deterministic sequence of graphs with gap at least $g > 0$ and compact-uniform local convergence~\eqref{eq:local}. By~\eqref{eq:matching} and $\lambda = O(n^{-1})$, letting $n \to \infty$ and then $T \to \infty$ yields $\nu_{\mathrm{e}}(\phi) \to \theta$ and $\nu_{\mathrm{w}}(\phi) \to \kappa / \rho$ (by monotone convergence of $f_p(T) \downarrow \theta$ and $f_{\mathrm{w}}(T) \downarrow \kappa/\rho$). The flux identity~\eqref{eq:flux} and $n s_2 = n \sum_x d_x^2 / L_n^2 \to \rho$ then give
+\[
+n \lambda = 2 n s_2 \nu_{\mathrm{w}}(\phi) \longrightarrow 2 \kappa, \qquad \frac{m_{G_n}}{n} \longrightarrow \frac{1}{2\kappa}.
+\]
+For $t \ge T$,~\eqref{eq:specerr} bounds $|\Pp_{\nu_{\mathrm{e}}}(\tau > t) - c \nu_{\mathrm{e}}(\phi) e^{-\lambda t}| \le C e^{-g t}$, while $\sup_{t \ge 0} |e^{-\lambda t} - e^{-2\kappa t / n}| \to 0$ since $\kappa > 0$. On $[0, T]$, compact-uniform local convergence applies and $e^{-2\kappa t / n} \to 1$ uniformly. Sending $n \to \infty$ and then $T \to \infty$ yields~\eqref{eq:profile} via~\eqref{eq:dual}.
+
+For the density diffusion~\eqref{eq:diffusion}, Chen, Choi, and Cox~\cite[Theorem~2.2 and Corollary~2.3]{CCC2016} prove that for finite irreducible reversible rate matrices with uniformly bounded exit rates, $s_2 \to 0$, and spectral gaps bounded below, $(\sum_x \pi_x \eta_{m_n t}(x))_{t \ge 0} \Rightarrow (Y_t)_{t \ge 0}$ where $\dd Y_t = \sqrt{Y_t(1 - Y_t)}\,\dd B_t$. Here $P - I$ is reversible with exit rates at most $1$, $s_2 \le \Delta / (3n) \to 0$, and $n / m_{G_n} \to 2\kappa$; rescaling time by $2\kappa$ establishes~\eqref{eq:diffusion}. Finally, transferring from deterministic subsequences to convergence in probability over $G_n$ via a diagonal subsequence on rational $T$ (extended to compact intervals by $2$-Lipschitzness) completes Theorem~\ref{thm:main}, together with~\eqref{eq:conc} from Proposition~\ref{prop:variance}.
+\end{proof}
+
+\section{Mean-degree obstruction, finite computations, and open questions}\label{sec:obstruction}
+
+Can $f_p(t)$ on a nonregular tree simply be approximated by a regular tree of degree $m_1$? The exact third derivative at $t = 0$ rules this out for every nonconstant degree law.
+
+\begin{proposition}[Exact third-derivative separation]\label{prop:deriv}
+Let $r = \E_q[1/D] = 1/m_1$ and $s = \E_q[1/D^2]$. Then
+\begin{equation}\label{eq:deriv}
+f_p(0) = 1, \qquad f_p'(0) = -2 r, \qquad f_p''(0) = 4 r, \qquad f_p'''(0) = -8 r - 8 r^2 + 4 r s + 4 r^3.
+\end{equation}
+Comparing with the $m_1$-regular value $-8r - 8r^2 + 8r^3$ gives the strictly positive difference $4 r \Var_q(1/D) > 0$ for every nonconstant law $p$. For $p_3 = p_5 = 1/2$ ($m_1 = 4$), $f_p'''(0) = -569/240$ versus $-19/8$ for the $4$-regular tree (difference $1/240$).
+\end{proposition}
+
+\begin{proof}
+Because the killed product generator $Q$ has operator norm at most $4$, we differentiate termwise at $t = 0$. At distance $1$, $Q\one = -(d_x^{-1} + d_y^{-1})$ and $Q^2\one = 2(d_x^{-1} + d_y^{-1})$; at distance $2$ with middle vertex $v$, $Q^2\one = -(d_x^{-1} d_v^{-1} + 2 d_x^{-1} d_y^{-1} + d_y^{-1} d_v^{-1})$. Applying $Q$ once more at an edge of degrees $(A, B)$ and averaging over independent freshly exposed $q$-distributed outward degrees gives $\E_q[Q^3 \one] = -8r - 8r^2 + 4rs + 4r^3$. Setting $s = r^2$ recovers the regular formula, leaving $4r(s - r^2) = 4r \Var_q(1/D) > 0$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_nonregular_vs_regular_f_p.pdf}
+\caption{Exact short-time tree survival separation for $p_3 = p_5 = 1/2$ versus the $4$-regular tree (both mean degree $4$). (a) Certified curves via exact odd-jump probabilities $c_1, \dots, c_{11}$ (enclosure width $< 6.36 \times 10^{-11}$ on $[0, 1/2]$). (b) Difference magnified by $10^5$ compared with $t^3 / 1440$. (c) Exact third derivatives $-569/240$ and $-19/8$.}
+\label{fig:tree}
+\end{figure}
+
+Three standalone Python scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}) verify these exact rational identities and finite-graph evaluations: exact third-derivative enumeration across $400$ local degree assignments confirming $-569/240$, exact rational jump-chain coefficients $c_1, \dots, c_{11}$ giving certified enclosures of $f_p(t)$ on $[0, 1/2]$ (Figure~\ref{fig:tree}), exact voter-generator verification across $25276$ states on $815$ small graphs and $90$ variance comparisons on three test graphs (Figure~\ref{fig:variance}), and $40000$-sample radius-$14$ tree explorations illustrating $\theta \approx 0.719$ and $\kappa \approx 0.813$ for $p_3 = p_6 = 1/2$ alongside the deterministic comparison brackets~\eqref{eq:constbounds} (Figure~\ref{fig:escape}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_diffusion_and_escape.pdf}
+\caption{Escape average $\theta$ and weighted diffusion coefficient $\kappa = \E[d_o h] / m_1$ across five degree laws: exact regular-tree diamonds, deterministic comparison brackets~\eqref{eq:constbounds} (gray), and $99\%$ Monte Carlo intervals ($40000$ samples, radius $14$) for $p_3 = p_6 = 1/2$.}
+\label{fig:escape}
+\end{figure}
+
+Several questions remain open beyond Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item \emph{Uniform pathwise concentration and order-$n$ local equilibrium.} Upgrading pointwise concentration~\eqref{eq:conc} to uniform concentration over $[0, T_n]$ ($T_n = o(n)$) and proving order-$n$ local equilibrium $D_{n s} \approx 2\theta U_s(1 - U_s)$ remain open.
+\item \emph{Unbounded degrees and degree-$2$ vertices.} Extending Theorem~\ref{thm:main} to unbounded degree distributions with finite second moment, to configuration graphs allowing degree-$2$ corridors (where conductance degenerates), and to simple conditioned graphs remains open.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the regular-graph voter discordance theory of Avena, Baldasso, Hazra, den Hollander, and Quattropani~\cite{ABHHQ2024} (and the survey~\cite{CDH2024}) and relies on the Wright--Fisher density diffusion theorem of Chen, Choi, and Cox~\cite{CCC2016}, explicitly distinguishing those prior results from the nonregular configuration-model profile theorem, the distinction between $\theta$ and $\kappa$, the spectral smoothing proof of $m_G \sim n/(2\kappa)$, the universal finite-graph variance bound, and the exact third-derivative obstruction proved here. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/discordance-density-diffusion-nonregular-configuration-graphs}
+archive the LaTeX source files, vector figures, verification outputs, and all three Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{ABHHQ2024,CDH2024,CCC2016,ACGH2025}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the $K_5 - e$ bracket counterexample and the $p_3 = p_5 = 1/2$ third-derivative separation), exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as equating $\theta$ and $\kappa$, substituting $m_1$ into regular formulas, or claiming order-$n$ pathwise concentration of $D_{ns}$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic (tolerance $0$) across 400 local degree assignments, 25276 cases across 815 finite graphs ($2 \le n \le 5$), exact configuration-model spectral diagnostics ($16 \le n \le 64$, $3 \le d \le 6$), and exact jump-chain recursions ($j \le 11$, enclosure width $< 1.28 \times 10^{-10}$ on $[0, 1/2]$), alongside 90 matrix-exponential variance comparisons (tolerance $10^{-12}$) and 40000 radius-$14$ tree Monte Carlo samples for $p_3 = p_6 = 1/2$ (reported purely as empirical confidence intervals), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$n, L_n, d_x, \Delta$ & Vertex count, total half-edges, vertex degrees, maximum degree bound & Section~\ref{sec:intro} \\
+$p_k, m_j, q_k, \rho$ & Degree law, $j$-th moment, size-biased law $k p_k / m_1$, ratio $m_2 / m_1^2$ & Section~\ref{sec:intro} \\
+$A_{xy}, P(x, y), \pi_x$ & Adjacency multiplicity, walk kernel $A_{xy}/d_x$, stationary law $d_x/L_n$ & Section~\ref{sec:intro} \\
+$D_t, Z_t, u$ & Discordant-edge fraction, weighted density, initial $\operatorname{Bernoulli}(u)$ parameter & Section~\ref{sec:intro} \\
+$(\mathcal{T}, o, o'), \tau, f_p(t)$ & Edge-rooted limiting tree, two-walk meeting time, survival profile & Section~\ref{sec:intro} \\
+$h, \theta, \kappa$ & Tree escape probability, edge average $\E[h]$, weighted rate $\E[d_o h]/m_1$ & Section~\ref{sec:intro} \\
+$s_2, b(\eta)$ & Diagonal mass $\sum_x \pi_x^2$ and predictable bracket density of $Z_t$ & Sections~\ref{sec:exact}--\ref{sec:spectral} \\
+$\mu, Q, S_t, \lambda, \phi$ & Product law $\pi \otimes \pi$, generator, killed semigroup, principal eigenpair & Section~\ref{sec:spectral} \\
+$g, V_\phi, c, m_G$ & Spectral gap, $\|\phi - 1\|_\mu^2$, $1/\|\phi\|_\mu^2$, stationary mean meeting time & Section~\ref{sec:spectral} \\
+$\nu_{\mathrm{e}}, \nu_{\mathrm{w}}, F_\nu$ & Oriented-edge measure, root-degree-tilted measure, density $\dd\nu/\dd\mu$ & Section~\ref{sec:spectral} \\
+$r, s, c_j$ & Inverse-degree moments $\E_q[1/D], \E_q[1/D^2]$ and jump-chain hitting probs & Section~\ref{sec:obstruction} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABHHQ2024}
+L. Avena, R. Baldasso, R. S. Hazra, F. den Hollander, and M. Quattropani,
+\emph{Discordant edges for the voter model on regular random graphs},
+ALEA Lat. Am. J. Probab. Math. Stat. 21 (2024), 431--464, doi:10.30757/ALEA.v21-18.
+
+\bibitem{ACGH2025}
+L. Avena, F. Capannoli, D. Garlaschelli, and R. S. Hazra,
+\emph{Voter model on heterogeneous directed networks},
+arXiv:2506.12169, 2025.
+
+\bibitem{CDH2024}
+F. Capannoli and F. den Hollander,
+\emph{Interacting particle systems on random graphs},
+EURANDOM lecture notes, Section 3.3, 2024.
+
+\bibitem{CCC2016}
+Y.-T. Chen, J. Choi, and J. T. Cox,
+\emph{On the convergence of densities of finite voter models to the Wright--Fisher diffusion},
+Ann. Inst. H. Poincar\'e Probab. Statist. 52 (2016), 286--322, doi:10.1214/14-AIHP639.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
