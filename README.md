@@ -1,5 +1,7 @@
 # Discordance and density diffusion on nonregular configuration graphs
 
+Zenodo: [doi:10.5281/zenodo.24717294](https://doi.org/10.5281/zenodo.24717294) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Overview
