@@ -12,7 +12,7 @@ We extend the quenched uniform discordance profile, concentration, and Wright--F
 
 ## Repository contents
 
-- `main.tex` / `main.pdf`: Manuscript source and compiled PDF.
+- `main.tex` / [`main.pdf`](main.pdf): Manuscript source and compiled PDF.
 - `figures/`: Vector PDF figures (`fig1_nonregular_vs_regular_f_p.pdf`, `fig2_diffusion_and_escape.pdf`, `fig3_irregular_variance_and_bracket.pdf`).
 - `explore.py`: Exact finite-graph identities, killed product-chain spectral checks, branching-tree survival curves, and configuration-model diagnostics.
 - `audit.py`: Independent verification of tree survival identities, small-graph voter calculations, and third-derivative obstructions.
